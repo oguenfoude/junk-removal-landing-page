@@ -76,12 +76,12 @@ export function HowItWorks() {
             const Icon = step.icon
             return (
               <motion.div key={idx} variants={itemVariants} className="relative">
-                <Card className="p-8 h-full hover:shadow-xl transition-all duration-300 border-gray-200 hover:border-orange-300 group">
+                <Card className="p-8 h-full hover:shadow-2xl transition-all duration-300 border-gray-200 hover:border-[#FF5722]/30 group bg-white rounded-2xl">
                   {/* Numbered Badge */}
                   <div className="flex justify-center mb-6">
                     <motion.div
                       whileHover={{ scale: 1.1, rotate: 5 }}
-                      className="w-20 h-20 bg-gradient-to-br from-orange-500 to-orange-600 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg group-hover:shadow-xl transition-shadow"
+                      className="w-20 h-20 bg-gradient-to-br from-[#FF5722] via-[#FF6B35] to-[#FF8C42] rounded-2xl flex items-center justify-center text-white text-3xl font-bold shadow-xl group-hover:shadow-2xl transition-shadow"
                     >
                       {step.number}
                     </motion.div>
@@ -91,9 +91,9 @@ export function HowItWorks() {
                   <div className="flex justify-center mb-6">
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="p-4 bg-orange-50 rounded-full"
+                      className="p-4 bg-gradient-to-br from-[#FF5722]/10 to-[#FF8C42]/10 rounded-2xl"
                     >
-                      <Icon className="h-12 w-12 text-orange-600" />
+                      <Icon className="h-12 w-12 text-[#FF5722]" />
                     </motion.div>
                   </div>
 
@@ -105,7 +105,7 @@ export function HowItWorks() {
 
                   {/* Arrow between steps */}
                   {idx < steps.length - 1 && (
-                    <div className="hidden md:block absolute -right-6 top-1/2 -translate-y-1/2 text-gray-300">
+                    <div className="hidden md:block absolute -right-6 top-1/2 -translate-y-1/2 text-[#FF5722]/30">
                       <ArrowRight className="h-8 w-8" />
                     </div>
                   )}

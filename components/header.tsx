@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Menu, X, Phone } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { Logo } from "@/components/logo"
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -27,8 +28,8 @@ export function Header() {
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
         scrolled
-          ? "bg-white/98 backdrop-blur-md shadow-lg"
-          : "bg-white/95 backdrop-blur-sm shadow-sm"
+          ? "bg-white/98 backdrop-blur-md shadow-xl border-b border-gray-100"
+          : "bg-white/95 backdrop-blur-sm shadow-md"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,10 +41,8 @@ export function Header() {
             transition={{ duration: 0.5 }}
             className="flex-shrink-0"
           >
-            <a href="/" className="flex items-center gap-2">
-              <h1 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent">
-                Express Hauling
-              </h1>
+            <a href="/" className="block">
+              <Logo size="md" />
             </a>
           </motion.div>
 
@@ -51,7 +50,7 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-8">
             <motion.a
               href="#services"
-              className="text-gray-700 hover:text-orange-600 transition-colors font-medium"
+              className="text-gray-700 hover:text-[#FF5722] transition-colors font-medium text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -59,7 +58,7 @@ export function Header() {
             </motion.a>
             <motion.a
               href="#how-it-works"
-              className="text-gray-700 hover:text-orange-600 transition-colors font-medium"
+              className="text-gray-700 hover:text-[#FF5722] transition-colors font-medium text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -67,7 +66,7 @@ export function Header() {
             </motion.a>
             <motion.a
               href="#pricing"
-              className="text-gray-700 hover:text-orange-600 transition-colors font-medium"
+              className="text-gray-700 hover:text-[#FF5722] transition-colors font-medium text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -75,7 +74,7 @@ export function Header() {
             </motion.a>
             <motion.a
               href="#faq"
-              className="text-gray-700 hover:text-orange-600 transition-colors font-medium"
+              className="text-gray-700 hover:text-[#FF5722] transition-colors font-medium text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -87,16 +86,18 @@ export function Header() {
           <div className="hidden md:flex items-center gap-4">
             <motion.a
               href={`tel:${businessPhone.replace(/\D/g, "")}`}
-              className="flex items-center gap-2 text-orange-600 font-semibold hover:text-orange-700 transition-colors group"
+              className="flex items-center gap-2 text-[#FF5722] font-semibold hover:text-[#FF6B35] transition-colors group"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Phone className="h-5 w-5 group-hover:animate-pulse" />
+              <div className="p-1.5 bg-gradient-to-br from-[#FF5722]/10 to-[#FF8C42]/10 rounded-lg group-hover:from-[#FF5722]/20 group-hover:to-[#FF8C42]/20 transition">
+                <Phone className="h-4 w-4 group-hover:animate-pulse" />
+              </div>
               <span className="hidden lg:inline font-bold">{businessPhone}</span>
             </motion.a>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
-                className="bg-orange-600 hover:bg-orange-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all"
+                className="bg-gradient-to-r from-[#FF5722] to-[#FF8C42] hover:from-[#FF6B35] hover:to-[#FF9F5A] text-white font-semibold shadow-lg hover:shadow-xl transition-all rounded-xl"
                 onClick={() => {
                   document.getElementById("hero-quote")?.scrollIntoView({ behavior: "smooth" })
                 }}
@@ -108,7 +109,7 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 -mr-2"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -133,28 +134,28 @@ export function Header() {
               <div className="flex flex-col gap-2 pt-4">
                 <a
                   href="#services"
-                  className="block py-2 text-gray-700 hover:text-orange-600 font-medium"
+                  className="block py-2 text-gray-700 hover:text-[#FF5722] font-medium transition"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Services
                 </a>
                 <a
                   href="#how-it-works"
-                  className="block py-2 text-gray-700 hover:text-orange-600 font-medium"
+                  className="block py-2 text-gray-700 hover:text-[#FF5722] font-medium transition"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   How It Works
                 </a>
                 <a
                   href="#pricing"
-                  className="block py-2 text-gray-700 hover:text-orange-600 font-medium"
+                  className="block py-2 text-gray-700 hover:text-[#FF5722] font-medium transition"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Pricing
                 </a>
                 <a
                   href="#faq"
-                  className="block py-2 text-gray-700 hover:text-orange-600 font-medium"
+                  className="block py-2 text-gray-700 hover:text-[#FF5722] font-medium transition"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   FAQ
@@ -162,13 +163,13 @@ export function Header() {
                 <div className="pt-4 border-t border-gray-200 mt-2 space-y-2">
                   <a
                     href={`tel:${businessPhone.replace(/\D/g, "")}`}
-                    className="flex items-center gap-2 py-2 font-semibold text-orange-600"
+                    className="flex items-center gap-2 py-2 font-semibold text-[#FF5722]"
                   >
                     <Phone className="h-5 w-5" />
                     Call: {businessPhone}
                   </a>
                   <Button
-                    className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold"
+                    className="w-full bg-gradient-to-r from-[#FF5722] to-[#FF8C42] hover:from-[#FF6B35] hover:to-[#FF9F5A] text-white font-semibold rounded-xl"
                     onClick={() => {
                       setMobileMenuOpen(false)
                       document.getElementById("hero-quote")?.scrollIntoView({ behavior: "smooth" })

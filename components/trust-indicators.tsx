@@ -5,11 +5,11 @@ import { motion } from "framer-motion"
 
 export function TrustIndicators() {
   const indicators = [
-    { icon: Shield, label: "Licensed & Insured", color: "text-blue-600" },
-    { icon: Leaf, label: "Eco-Friendly Disposal", color: "text-green-600" },
-    { icon: Star, label: "500+ 5-Star Reviews", color: "text-yellow-600" },
-    { icon: Truck, label: "Same-Day Service Available", color: "text-orange-600" },
-    { icon: CheckCircle, label: "Satisfaction Guaranteed", color: "text-green-600" },
+    { icon: Shield, label: "Licensed & Insured", color: "from-[#6366F1] to-[#818CF8]" },
+    { icon: Leaf, label: "Eco-Friendly Disposal", color: "from-[#14B8A6] to-[#2DD4BF]" },
+    { icon: Star, label: "500+ 5-Star Reviews", color: "from-[#F59E0B] to-[#FBBF24]" },
+    { icon: Truck, label: "Same-Day Service Available", color: "from-[#FF5722] to-[#FF8C42]" },
+    { icon: CheckCircle, label: "Satisfaction Guaranteed", color: "from-[#10B981] to-[#34D399]" },
   ]
 
   const containerVariants = {
@@ -34,7 +34,7 @@ export function TrustIndicators() {
   }
 
   return (
-    <section className="bg-gradient-to-r from-gray-50 to-white py-12 px-4 sm:px-6 lg:px-8 border-t border-b border-gray-200">
+    <section className="bg-gradient-to-r from-gray-50 via-white to-gray-50 py-12 px-4 sm:px-6 lg:px-8 border-t border-b border-gray-200">
       <div className="max-w-7xl mx-auto">
         <motion.div
           variants={containerVariants}
@@ -53,9 +53,9 @@ export function TrustIndicators() {
               >
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 5 }}
-                  className="mb-4 p-4 bg-white rounded-full shadow-md group-hover:shadow-lg transition-shadow"
+                  className={`mb-4 p-4 bg-gradient-to-br ${item.color} rounded-2xl shadow-lg group-hover:shadow-xl transition-shadow`}
                 >
-                  <Icon className={`h-8 w-8 md:h-10 md:w-10 ${item.color}`} />
+                  <Icon className="h-8 w-8 md:h-10 md:w-10 text-white" />
                 </motion.div>
                 <p className="text-sm md:text-base font-semibold text-gray-900 leading-tight">{item.label}</p>
               </motion.div>

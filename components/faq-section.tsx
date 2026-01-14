@@ -62,7 +62,7 @@ export function FAQSection() {
           </h2>
           <p className="text-center text-gray-600 text-lg md:text-xl">
             Have questions? We've got answers. Can't find what you're looking for?{" "}
-            <a href="tel:7705395072" className="text-orange-600 hover:text-orange-700 font-semibold">
+            <a href="tel:7705395072" className="text-[#FF5722] hover:text-[#FF6B35] font-semibold">
               Call us at (770) 539-5072
             </a>
           </p>
@@ -79,9 +79,9 @@ export function FAQSection() {
               <AccordionItem
                 key={idx}
                 value={`item-${idx}`}
-                className="bg-white border border-gray-200 rounded-lg px-6 hover:border-orange-300 transition-colors"
+                className="bg-white border border-gray-200 rounded-xl px-6 hover:border-[#FF5722]/30 transition-colors"
               >
-                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-orange-600 transition py-6">
+                <AccordionTrigger className="text-lg font-semibold text-gray-900 hover:text-[#FF5722] transition py-6">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600 leading-relaxed pb-6">
